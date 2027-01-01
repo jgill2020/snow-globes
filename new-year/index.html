@@ -28,13 +28,12 @@ button.main{background:var(--hot);color:var(--sea)}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #snd{position:fixed;top:max(8px,env(safe-area-inset-top));right:10px;min-height:44px;padding:0 15px;font-size:16px;border-color:#ffffff66;background:none}
 #clock,#snd{z-index:2}
-#tv{position:fixed;left:0;right:0;top:calc(60% + 10px);height:200px;display:flex;justify-content:center;pointer-events:none}
-#tv iframe{width:min(356px,100% - 20px);height:200px;border:0;border-radius:12px;pointer-events:auto}
-.tap #before{top:0;bottom:auto;padding:52px 16px 26px;gap:2px;background:linear-gradient(var(--top) 62%,transparent)}.tap #before h1{font-size:30px}
+#tv{position:fixed;left:0;right:0;top:calc(60% + 10px);height:152px;display:flex;justify-content:center;pointer-events:none}
+#tv iframe{width:min(380px,100% - 24px)!important;height:152px;border:0;border-radius:12px;color-scheme:light;pointer-events:auto}
+.song #before{top:0;bottom:auto;padding:52px 16px 26px;gap:2px;background:linear-gradient(var(--top) 62%,transparent)}.song #before h1{font-size:30px}
 .song #after{top:0;bottom:auto;padding:52px 16px 26px;gap:4px;background:linear-gradient(var(--top) 62%,transparent)}.song #after h1{font-size:26px}.song #after p{font-size:17px;line-height:1.3}
-.song #after .row{position:fixed;left:0;right:0;top:calc(60% + 220px)}
-@media (max-height:690px){.song #after h1{display:none}.song #after{padding-top:44px}.song #after p{font-size:16px}.song #after .row{top:calc(60% + 213px)}.song #after .row button{min-height:32px;font-size:16px}}
-@media (max-height:615px){.song #after .row{display:none}}
+.song #after .row{position:fixed;left:0;right:0;top:calc(60% + 176px)}
+@media (max-height:690px){.song #after h1{display:none}.song #after{padding-top:44px}.song #after p{font-size:16px}.song #after .row{top:calc(60% + 168px)}.song #after .row button{min-height:32px;font-size:16px}}
 @media (min-width:800px) and (min-height:760px){.song #after h1{font-size:34px}.song #after p{font-size:19px}}
 [hidden]{display:none!important}
 @media (max-height:690px){.card{gap:6px;padding-block:4px 10px}h1{font-size:30px}body{font-size:17px}}
@@ -47,11 +46,11 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 <div id="clock"></div>
 <div class="card" id="before"><h1 id="hello">Happy New Year</h1><p id="tip" hidden>Press play to light the fuse</p><button class="main" id="light">Light the fuse</button></div>
 <div class="card off" id="after"><h1 id="who"></h1><p id="msg"></p><div class="row"><button class="main" id="again">Watch again</button></div></div>
-<div id="tv" hidden></div>
+<div id="tv" hidden><div></div></div>
 <button id="snd" aria-pressed="false">Sound on</button>
 <script>
 // Each card is locked. The part of the link after # is the key that opens one of them.
-const CARDS=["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"];
+const CARDS=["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"];
 async function unlock(){
   const key=location.hash.slice(1).trim();if(!key)return null;
   const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -65,32 +64,25 @@ unlock().catch(()=>null).then(D=>{
   document.title='Fireworks for '+D.NAME;$('hello').textContent='Happy New Year, '+D.NAME;$('who').textContent='Happy New Year, '+D.NAME;$('msg').textContent=D.MSG;
   run(D)});
 
-function run({NAME,PLACE,TOP,LOW,SEA,HOT,ALT,VIDEO}){
+function run({NAME,PLACE,TOP,LOW,SEA,HOT,ALT,SONG}){
 const css=document.documentElement.style;css.setProperty('--top',TOP);css.setProperty('--low',LOW);css.setProperty('--sea',SEA);css.setProperty('--hot',HOT);
-// a card with a song: the official YouTube player sits on the water, and the message moves up into the sky
-if(VIDEO){document.body.classList.add('song');$('snd').hidden=true}
-// iPhones and iPads only let a video play with sound when the tap lands on the video itself,
-// so there the player is on screen from the start and pressing play is what lights the fuse
-const tapMode=VIDEO&&(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1||/[?&]tap\b/.test(location.search));
-const YT='https://www.youtube-nocookie.com';
-function play(){if(!VIDEO||$('tv').firstChild)return;const f=document.createElement('iframe');f.title='Song';f.allow='autoplay; encrypted-media; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';
-  f.src=YT+'/embed/'+encodeURIComponent(VIDEO)+'?playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(tapMode?'':'&autoplay=1');$('tv').append(f);$('tv').hidden=false;
-  const ask=setInterval(()=>{if(heard)clearInterval(ask);else f.contentWindow.postMessage('{"event":"listening","id":1}',YT)},400);
-  // YouTube says 1 only when the song itself is playing; during an ad it says -1 while the clock runs
-  addEventListener('message',e=>{if(e.origin!==YT||e.source!==f.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch{return}heard=true;const n=d.info||{};
-    if(typeof n==='object'){if(n.playerState!==undefined)st=n.playerState;if(n.currentTime>0)moving=true}else if(d.event==='onStateChange')st=n;
-    if(state!=='wait')return;if(st===1)light();else if(st===-1&&moving)$('tip').textContent='The show starts right after this ad'})}
-let heard=false,moving=false,st;
-function begin(){if(state!=='wait')return;if(!VIDEO){light();return}if(tapMode){if(!heard)light();return}if($('tv').firstChild)return;
-  document.body.classList.add('tap');$('light').hidden=true;$('tip').textContent='Lighting the fuse...';$('tip').hidden=false;play();
-  // if the song can't start by itself, don't hold up the show
-  setTimeout(()=>{if(state==='wait'&&!moving&&st!==1)light()},6000);setTimeout(()=>{if(state==='wait')light()},75000)}
-if(tapMode){document.body.classList.add('tap');$('light').hidden=true;$('tip').hidden=false}
+// a card with a song: Spotify's own player sits on the water, and pressing play there lights the fuse
+// (phones only allow sound when the tap lands on the player itself, so there is no separate button)
+let song=null,ready=false,loops=0,armed=false;
+if(SONG){document.body.classList.add('song');$('snd').hidden=true;$('light').hidden=true;$('tip').hidden=false;$('tv').hidden=false;
+  const noSong=()=>{if(ready||state!=='wait')return;$('tv').hidden=true;$('tip').hidden=true;$('light').hidden=false};
+  window.onSpotifyIframeApiReady=api=>api.createController($('tv').firstElementChild,{uri:'spotify:track:'+SONG,width:'100%',height:152},c=>{song=c;
+    c.addListener('ready',()=>{ready=true});
+    c.addListener('playback_update',({data:d})=>{ready=true;if(d.isPaused||d.isBuffering)return;if(state==='wait'&&d.position>0)light();
+      // people who aren't signed in get a short clip: play it again, for about a minute in all
+      const left=d.duration-d.position;if(d.duration<60000&&!armed&&d.position>2000&&left<1700&&(loops+2)*d.duration<62000){armed=true;setTimeout(()=>{loops++;c.playFromStart();setTimeout(()=>{armed=false},3000)},Math.max(0,left-400))}})});
+  const j=document.createElement('script');j.src='https://open.spotify.com/embed/iframe-api/v1';j.onerror=noSong;document.head.append(j);setTimeout(noSong,12000)}
+function begin(){if(state==='wait'&&(!SONG||!ready&&!$('light').hidden))light()}
 const cv=$('c'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Everything is painted small, one pixel per letter, then printed as text.
 const RH=1.7,RAMP=".,:;=+*xoXO#%@",mk=()=>{const c=document.createElement('canvas');return c.getContext('2d',{willReadFrequently:true})};
 const fb=mk(),tmp=mk(),tr=mk();let o=fb,C,ROWS,u,dpr,UH,hy,cy,stars;
-function size(){dpr=Math.min(2.5,devicePixelRatio||1);u=Math.min(innerWidth/96,innerHeight/150);C=Math.ceil(innerWidth/u);UH=innerHeight/u;ROWS=Math.ceil(UH/RH);hy=UH*.6;cy=hy*(PLACE==='paris'?.455:VIDEO?.6:.5)+2;
+function size(){dpr=Math.min(2.5,devicePixelRatio||1);u=Math.min(innerWidth/96,innerHeight/150);C=Math.ceil(innerWidth/u);UH=innerHeight/u;ROWS=Math.ceil(UH/RH);hy=UH*.6;cy=hy*(PLACE==='paris'?.455:SONG?.6:.5)+2;
   for(const x of [fb,tmp,tr]){x.canvas.width=C;x.canvas.height=ROWS}cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
   let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;stars=Array.from({length:C*hy/130|0},()=>[r()*C-C/2,r()*hy*.9,r()*6.3,r()])}
 size();let sw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==sw||Math.abs(innerHeight*dpr-cv.height)>140*dpr){sw=innerWidth;size()}});
@@ -173,7 +165,7 @@ function firework(x,y,k,p,z){rocket(x,y,.9+Math.random()*.3,()=>burst(x,y,k,p,z)
 // a shape written in sparks: fly out, hold, fall
 function cellsOf(draw){o=tmp;tmp.setTransform(1,0,0,1,0,0);tmp.clearRect(0,0,C,ROWS);world(tmp);draw();o=fb;const d=tmp.getImageData(0,0,C,ROWS).data,out=[];
   for(let y=0,i=0;y<ROWS;y++)for(let x=0;x<C;x++,i+=4)if(d[i+3]>90)out.push([x-C/2+.5,(y+.5)*RH,`rgb(${d[i]},${d[i+1]},${d[i+2]})`,Math.random(),Math.random()]);return out}
-function drawWord(s){const f=Math.min(96,C)*.92;o.font='900 40px Arial,Helvetica,sans-serif';const w=o.measureText(s).width,z=Math.min(f/w,1.15)*(PLACE==='paris'?.7:VIDEO?.84:1);o.save();o.translate(0,cy);o.scale(z,z*1.12);o.textAlign='center';o.textBaseline='middle';const gr=o.createLinearGradient(0,-18,0,18);gr.addColorStop(0,'#ffffff');gr.addColorStop(.45,HOT);gr.addColorStop(1,ALT);o.fillStyle=gr;o.fillText(s,0,0);o.restore()}
+function drawWord(s){const f=Math.min(96,C)*.92;o.font='900 40px Arial,Helvetica,sans-serif';const w=o.measureText(s).width,z=Math.min(f/w,1.15)*(PLACE==='paris'?.7:SONG?.84:1);o.save();o.translate(0,cy);o.scale(z,z*1.12);o.textAlign='center';o.textBaseline='middle';const gr=o.createLinearGradient(0,-18,0,18);gr.addColorStop(0,'#ffffff');gr.addColorStop(.45,HOT);gr.addColorStop(1,ALT);o.fillStyle=gr;o.fillText(s,0,0);o.restore()}
 function shape(draw,hold,live){shapes.push({c:cellsOf(()=>draw(0,0)),t:now,hold,live:live&&draw})}
 function shapeDraw(s){const a=now-s.t,F=1.25;
   if(a<F||!s.live&&a<F+s.hold)for(const [x,y,c,r,q] of s.c){const k=Math.min(1,Math.max(0,a/F-r*.18)/.82),e=1-Math.pow(1-k,4);if(a>F&&Math.sin(now*5+q*40)>.93)fb.fillStyle='#fff';else fb.fillStyle=k<.55&&q>.5?'#fff3c9':c;fb.fillRect(x*e-.5,cy+(y-cy)*e-.85,1,RH)}
@@ -226,8 +218,7 @@ function frame(ms){requestAnimationFrame(frame);if(ms-prev<38)return;const dt=Ma
   if(state==='end'&&!calm&&now>nextAuto){nextAuto=now+.8+Math.random()*1.2;firework((Math.random()*2-1)*Math.min(C/2-10,70),Math.random()<.6?10+Math.random()*(cy-32):cy+20+Math.random()*8)}
   paint(dt)}
 requestAnimationFrame(frame);
-if(tapMode)play();
-$('light').onclick=begin;$('again').onclick=light;cv.onclick=sky;
+$('light').onclick=begin;$('again').onclick=()=>{if(state==='show')return;light();if(song&&ready){loops=0;armed=false;song.playFromStart()}};cv.onclick=sky;
 
 // sound: booms, plus Auld Lang Syne (traditional) on a music box
 let ac=null,on=false,next=0,ni=0,noise;
