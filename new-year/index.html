@@ -50,7 +50,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 <button id="snd" aria-pressed="false">Sound on</button>
 <script>
 // Each card is locked. The part of the link after # is the key that opens one of them.
-const CARDS=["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"];
+const CARDS=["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"];
 async function unlock(){
   const key=location.hash.slice(1).trim();if(!key)return null;
   const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -110,39 +110,26 @@ bay(t){
   R(-C/2,d,C,1.8,K);
 },
 paris(t){
-  const TX=23,HX=-27,near=hy-4.6;
-  // far rooftops, just shapes
-  for(let x=-C/2-3,i=1;x<C/2;i++){const w=6+rnd(i+5)*6,h=17+rnd(i+33)*6;P([[x,hy],[x,hy-h],[x+w*.2,hy-h-2.6],[x+w*.8,hy-h-2.6],[x+w,hy-h],[x+w,hy]],'#33427c');if(rnd(i)>.35)R(x+w*.4,hy-h+2,1,1.7,'#d9b36a');x+=w}
-  // Montmartre and its white basilica
-  E(HX,hy-4,27,20,'#2c3a6e');
-  R(HX-11,hy-29,22,9,'#efe9f5');R(HX-8,hy-31,16,3,'#ffffff');E(HX,hy-33,5,8,'#ffffff');R(HX-.7,hy-43.5,1.4,4,'#ffffff');
-  for(const q of [-1,1]){E(HX+q*8.4,hy-31,2.6,5,'#ffffff');R(HX+q*8.4-.5,hy-37.6,1,2.4,'#ffffff')}
-  for(let j=-1;j<2;j++)R(HX+j*4.6-1,hy-26,2,5.4,'#ffc65c');for(let j=-4;j<5;j++)R(HX+j*2.4-.5,hy-30,1,1.7,'#8d93bd');
-  // the tower, all lit up
-  const G='#ffb53a',K='#a85f1e',leg=y=>2.1+11.5*Math.pow(y,2.3);
-  o.save();o.translate(TX,hy);o.scale(1,hy*.4/42);
-  const a=t*.7;if(Math.cos(a)>0){o.globalAlpha=.15*Math.cos(a);P([[0,-41],[Math.sin(a)*110,-58],[Math.sin(a)*110,-47]],'#fff3c9');o.globalAlpha=1}
-  for(const q of [-1,1]){const A1=[],B1=[];for(let n=0;n<=10;n++){const y=.3+n*.07;A1.push([q*leg(y),-36+y*36]);B1.push([q*Math.max(.3,leg(y)-4.6),-36+y*36])}P([...A1,...B1.reverse()],G)}
-  P([[-.8,-38],[.8,-38],[2.8,-24],[-2.8,-24]],G);L([[0,-37],[0,-42]],'#fff0c0',1.1);
-  for(let y=.42;y<1;y+=.1){const w=leg(y);L([[-w,-36+y*36],[-w+4.4,-34+y*36]],K,.7);L([[w,-36+y*36],[w-4.4,-34+y*36]],K,.7)}
-  R(-7,-15.8,14,2.5,'#ffe6a0');R(-3.9,-25.6,7.8,2,'#ffe6a0');o.strokeStyle=G;o.lineWidth=1.6;o.beginPath();o.ellipse(0,-1,8.6,10.4,0,Math.PI,0);o.stroke();
-  for(let i=0;i<12;i++){const n=Math.floor(t*7),y=rnd(n+i*13),w=leg(y)*.95;R((rnd(i+n*3)*2-1)*w,-36+y*34,1,1.7,'#ffffff')}
+  // a small hill with its white basilica, far off
+  E(-37,hy,17,10,'#6b2f5c');R(-42,hy-14,10,5,'#f6e6e6');E(-37,hy-15,2.6,4.4,'#ffffff');R(-37.5,hy-21,1,2.4,'#ffffff');for(const q of [-1,1])E(-37+q*4.2,hy-14.4,1.4,2.8,'#ffffff');
+  // little rooftops
+  for(let x=-C/2-3,i=1;x<C/2;i++){const w=5+Math.floor(rnd(i+41)*3),h=4+Math.floor(rnd(i+12)*3)*1.7;
+    R(x,hy-h,w-.7,h,['#9a5f74','#8a5470','#a86b78'][i%3]);P([[x,hy-h],[x+.9,hy-h-2.4],[x+w-1.6,hy-h-2.4],[x+w-.7,hy-h]],'#57406f');R(x+1.4,hy-h-4,1.1,2,'#c2604f');
+    for(let q=x+1;q<x+w-1.4;q+=2)for(let y=hy-h+.4;y<hy-1.4;y+=2.6)if(rnd(i*17+y*5+q*3)>.36)R(q,y,1,1.6,'#ffdf8f');x+=w}
+  // the tower: huge, all lit up
+  const G='#ffb63c',D='#c9762a',K='#8c4a1c',leg=y=>1.9+12*Math.pow(y,2.5),Y=y=>-37+y*37;
+  o.save();o.translate(0,hy);o.scale(1.5,hy*.6/43);
+  const a=t*.7;if(Math.cos(a)>0){o.globalAlpha=.16*Math.cos(a);P([[0,-41],[Math.sin(a)*80,-54],[Math.sin(a)*80,-45]],'#fff3c9');o.globalAlpha=1}
+  for(const q of [-1,1]){const A1=[],B1=[];for(let n=0;n<=14;n++){const y=.3+n*.05;A1.push([q*leg(y),Y(y)]);B1.push([q*Math.max(0,leg(y)-4.2*(.5+y*.5)),Y(y)])}P([...A1,...B1.reverse()],q<0?G:'#f0a032')}
+  P([[-.7,-38.5],[.7,-38.5],[2.3,Y(.36)],[-2.3,Y(.36)]],G);L([[0,-38],[0,-43]],'#fff0c0',.9);
+  for(let n=0;n<11;n++){const y=.12+n*.08,y2=y+.08,w=leg(y),w2=leg(y2),z=y<.5?w*2:4.2*(.5+y*.5),z2=y<.5?w2*2:4.2*(.5+y2*.5);for(const q of (y<.5?[1]:[-1,1])){L([[q*w,Y(y)],[q*(w2-z2),Y(y2)]],K,.45);L([[q*(w-z),Y(y)],[q*w2,Y(y2)]],K,.45)}}
+  R(-7.4,Y(.62)-1,14.8,2.1,'#ffe9a8');R(-7,Y(.62)+1.1,14,.8,D);R(-3.7,Y(.34)-.8,7.4,1.6,'#ffe9a8');R(-1.7,-38.6,3.4,1.2,'#ffe9a8');
+  o.strokeStyle=G;o.lineWidth=1.3;o.beginPath();o.ellipse(0,-.5,8.9,10.6,0,Math.PI,0);o.stroke();o.strokeStyle='#ffe9a8';o.lineWidth=.5;o.beginPath();o.ellipse(0,-.5,9.6,11.4,0,Math.PI,0);o.stroke();
+  for(const q of [-1,1])R(q*11.8-2.9,-1.6,5.8,1.8,'#e9cfa8');
+  for(let i=0;i<22;i++){const n=Math.floor(t*7),y=rnd(n+i*13),w=leg(y),z=y<.5?0:w-3.4,q=rnd(i+n*3)*2-1;R(Math.sign(q)*(z+Math.abs(q)*(w-z))*.94-.3,Y(y),.7,1.1,'#ffffff')}
   o.restore();
-  // the near street: stone fronts, balconies, slate roofs with lit attic windows
-  for(let x=-C/2-5,i=1;x<C/2;i++){const w=12+Math.floor(rnd(i+41)*4),h=12+Math.floor(rnd(i+12)*3)*1.7;
-    if(x+w<TX-12||x>TX+11){const top=near-h,c=['#c79c70','#b98a66','#d3ad80'][i%3];
-      R(x,top,w-.8,h,c);R(x+w-2,top,1.2,h,'#8d6448');
-      P([[x-.2,top],[x+1.4,top-5.6],[x+w-2.2,top-5.6],[x+w-.6,top]],'#4f6199');R(x+1.4,top-6.4,w-3.6,1.2,'#8ea2d8');
-      R(x+2,top-9.4,2.4,3.4,'#b0573f');R(x+w-5,top-8.6,1.8,2.6,'#b0573f');
-      for(let q=x+2.2;q<x+w-3;q+=3.7)R(q,top-4,1.7,2.6,rnd(i*3+q)>.3?'#ffe08a':'#2b355f');
-      for(let y=top+1.7,n=0;y<near-3;y+=3.9,n++){for(let q=x+1.5;q<x+w-2.6;q+=2.9){const on=rnd(i*19+n*7+Math.floor(q*3))>.34;R(q,y,1.5,2.5,on?'#ffe79a':'#4a3550')}R(x,y+2.7,w-.8,.8,'#6d4a40')}
-      R(x+1,near-2.2,w-2.8,2.4,['#d4483f','#3f8f6b','#d9a13a'][i%3])}
-    x+=w}
-  // trees by the tower, then the river bridge with its lamps
-  for(const q of [-10.5,-6.6,7,10.8]){E(TX+q,near-1.6,2.7,3.6,'#4f9a5a');E(TX+q-.7,near-2.8,1.3,1.7,'#7cc47c')}
-  R(-C/2,hy-5.6,C,1.9,'#efd9b0');R(-C/2,hy-3.7,C,4,'#a98a68');
-  for(let x=-Math.floor(C/24)*12-6;x<C/2;x+=12){E(x,hy+.6,4.6,3.9,'#141b3a')}
-  for(let x=-Math.floor(C/24)*12;x<=C/2;x+=12){R(x-.5,hy-10.4,1,5,'#2a3157');R(x-1,hy-11.6,2,1.9,Math.sin(t*2+x)>-.97?'#fff2b8':'#ffd36b')}
+  for(const x of [-9.5,-5.5,5.5,9.5])E(x,hy-1,2.2,2.6,'#4f8f55');
+  R(-C/2,hy-1.2,C,1.4,'#e0b48c');
 },
 texas(t){
   for(const [x,w,h] of [[-40,44,5],[38,50,6],[-100,50,5],[110,60,6]])E(x,hy+1,w,h,'#5a3423');
